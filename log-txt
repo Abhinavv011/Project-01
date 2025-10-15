@@ -1,0 +1,70 @@
+1760425886011: GET:/api/users1760425886101: GET:/favicon.ico
+ 1760426442561: GET:/users 
+
+ 1760426454667: GET:/api/users/1001 
+
+ 1760426584868:::1 GET:/api/users/1002 
+
+ 1760432921199:::1 GET:/api/users 
+
+ 1760432931169:::1 POST:/api/users 
+
+ 1760433064062:::1 POST:/api/users 
+
+ 1760433336736:::1 GET:/users 
+
+ 1760433378190:::1 GET:/users 
+
+ 1760433488797:::1 GET:/api/users 
+
+ 1760437947886:::1 GET:/api/users 
+
+ 1760438125449:::1 GET:/api/users 
+
+ 1760438138990:::1 GET:/api/users/68ee1323c66ca453b5ba4558 
+
+ 1760438187292:::1 GET:/api/users 
+
+ 1760438210905:::1 GET:/api/users/68ee1323c66ca453b5ba4558 
+
+ 1760438242991:::1 GET:/api/users/68ee1323c66ca453b5ba4558 
+
+ 1760438246803:::1 GET:/api/users/68ee1323c66ca453b5ba4558 
+
+ 1760438293999:::1 GET:/api/users/68ee1323c66ca453b5ba4558 
+
+ 1760438295718:::1 GET:/api/users/68ee1323c66ca453b5ba4558 
+
+ 1760438325687:::1 GET:/api/users/68ee1323c66ca453b5ba4558 
+
+ 1760438373480:::1 GET:/api/users/68ee1323c66ca453b5ba4558 
+
+ 1760438382256:::1 GET:/api/users/68ee1323c66ca453b5ba4558 
+
+ 1760438397219:::1 GET:/api/users 
+
+ 1760438398219:::1 GET:/api/users/2 
+
+ 1760438405615:::1 GET:/api/users 
+
+ 1760438424133:::1 GET:/api/users/68ee1323c66ca453b5ba4558 
+
+ 1760438497993:::1 GET:/api/users/68ee1323c66ca453b5ba4558 
+
+ 1760438503640:::1 GET:/api/users/68ee1323c66ca453b5ba4558 
+
+ 1760438558665:::1 GET:/api/users/68ee1323c66ca453b5ba4558 
+
+ 1760438969508:::1 PATCH:/api/users/68ee1323c66ca453b5ba4558 
+
+ 1760438987119:::1 GET:/api/users/68ee1323c66ca453b5ba4558 
+
+ 1760438996484:::1 GET:/api/users 
+
+router.get('/',async (req,res)=>{
+    const allDbUsers= await User.find({})
+  const html = `  <ul>
+        ${allDbUsers.map(user=>`<li> ${user.first_name} - ${user.email}</li>`).join("")}
+    </ul>`;
+    res.send(html)
+});
